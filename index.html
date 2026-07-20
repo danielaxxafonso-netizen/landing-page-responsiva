@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝄞Feliz Aniversário Maria!✮⋆˙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F2C4D5 0%, #fff5f0 50%, #F2C4D5 100%);
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Título */
+        .title {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #F25252;
+            text-shadow: 2px 2px 0 #D9A404, 4px 4px 10px rgba(242,92,5,0.3);
+            text-align: center;
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Área da carta com slots de stickers */
+        .letter-area {
+            position: relative;
+            width: 600px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Slots para stickers PNG - você substitui o src */
+        .sticker {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(242,92,5,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .sticker:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Posições dos stickers ao redor da carta */
+        .sticker-1 { top: -30px; left: -30px; animation-delay: 0s; }
+        .sticker-2 { top: -30px; right: -30px; animation-delay: 0.5s; }
+        .sticker-3 { bottom: -30px; left: -30px; animation-delay: 1s; }
+        .sticker-4 { bottom: -30px; right: -30px; animation-delay: 1.5s; }
+        .sticker-5 { top: 50%; left: -60px; transform: translateY(-50%); animation-delay: 0.7s; }
+        .sticker-6 { top: 50%; right: -60px; transform: translateY(-50%); animation-delay: 1.2s; }
+        .sticker-7 { top: 20%; left: -50px; animation-delay: 0.3s; }
+        .sticker-8 { top: 20%; right: -50px; animation-delay: 0.8s; }
+        .sticker-9 { bottom: 20%; left: -50px; animation-delay: 1.1s; }
+        .sticker-10 { bottom: 20%; right: -50px; animation-delay: 1.4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* A carta */
+        .letter {
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(145deg, #fff, #F2C4D5);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(242,92,5,0.3), 0 0 0 4px #D9A404;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed #F25C05;
+        }
+
+        .letter:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 20px 60px rgba(242,82,82,0.5), 0 0 0 4px #F25252;
+        }
+
+        .letter::before {
+            content: '';
+            font-size: 3.5rem;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+
+        .letter-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            color: #F25252;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .letter-text span {
+            display: block;
+            font-size: 0.9rem;
+            color: #F25C05;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Modal da foto */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(48,191,110,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal img {
+            width: 100%;
+            max-width: 2000px;
+            height: auto;
+            max-height: 80vh;
+            border-radius: 20px;
+            box-shadow: 0 0 80px rgba(242,212,5,0.6), 0 0 0 6px #D9A404;
+            animation: zoomIn 0.6s ease;
+            object-fit: contain;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            margin-top: 25px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #F25252, #F25C05);
+            color: white;
+            border: 3px solid #D9A404;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(242,82,82,0.5);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #F25C05, #D9A404);
+        }
+
+        /* Controle de música */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 100;
+            background: linear-gradient(135deg, #F25252, #F25C05);
+            border: 3px solid #D9A404;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(242,82,82,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-control:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* Confetes */
+        .confetti {
+            position: fixed;
+            z-index: 5;
+            pointer-events: none;
+            animation: confettiFall 4s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Subtítulo */
+        .subtitle {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #F25C05;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.7; transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .title { font-size: 2.2rem; top: 20px; }
+            .letter-area { width: 100%; height: 400px; }
+            .sticker { width: 80px; height: 80px; }
+            .sticker-1 { top: 0; left: 0; }
+            .sticker-2 { top: 0; right: 0; }
+            .sticker-3 { bottom: 0; left: 0; }
+            .sticker-4 { bottom: 0; right: 0; }
+            .sticker-5, .sticker-6, .sticker-7, .sticker-8, .sticker-9, .sticker-10 { display: none; }
+            .letter { width: 260px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">𝄞 Feliz Aniversário Maria!✮⋆˙</h1>
+
+        <div class="letter-area">
+            <!--  SLOTS PARA STICKERS PNG - Substitua o src pelos seus arquivos -->
+            <img class="sticker sticker-1" src="stickers/sticker1.jpg" alt="sticker">
+            <img class="sticker sticker-2" src="stickers/sticker2.jpg" alt="sticker">
+            <img class="sticker sticker-3" src="stickers/sticker3.avif" alt="sticker">
+            <img class="sticker sticker-4" src="stickers/sticker4.png" alt="sticker">
+            <img class="sticker sticker-5" src="stickers/sticker5.png" alt="sticker">
+            <img class="sticker sticker-6" src="stickers/sticker6.png" alt="sticker">
+            <img class="sticker sticker-7" src="stickers/sticker7.jpg" alt="sticker">
+            <img class="sticker sticker-8" src="stickers/sticker9.png" alt="sticker">
+
+            <!-- A carta clicável -->
+            <div class="letter" id="letter" onclick="openLetter()">
+                <div class="letter-text">
+                    clica aqui! (੭ˊᵕˋ)੭🎂
+                    <span>⋆˚꩜｡</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="subtitle">🌟 ARGH !! 🌟</p>
+    </div>
+
+    <!-- Modal com a foto da Maria -->
+    <div class="modal" id="modal">
+        <!-- 📸 SUBSTITUA pelo caminho da sua foto da Maria (2000x1600) -->
+        <img src="foto-maria.png" alt="Foto especial da Maria" id="modal-img">
+        <button class="close-btn" onclick="closeLetter()">💖 Fechar 💖</button>
+    </div>
+
+    <!-- Controle de música -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Música Dreams - The Cranberries -->
+    <audio id="bgMusic" loop>
+        <source src="dreams-cranberries.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Confetes
+        function createConfetti() {
+            const colors = ['#F2C4D5', '#30BF6E', '#D9A404', '#F25C05', '#F25252'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = (8 + Math.random() * 10) + 'px';
+                    confetti.style.height = (8 + Math.random() * 10) + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 80);
+            }
+        }
+
+        // Abrir carta
+        function openLetter() {
+            document.getElementById('modal').classList.add('active');
+            createConfetti();
+            playMusic();
+        }
+
+        // Fechar carta
+        function closeLetter() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Música
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function playMusic() {
+            music.play().then(() => {
+                isPlaying = true;
+                document.getElementById('musicBtn').textContent = '';
+            }).catch(e => {
+                console.log('Clique no botão 🎵 para tocar a música');
+            });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                document.getElementById('musicBtn').textContent = '🎵';
+            } else {
+                music.play();
+                isPlaying = true;
+                document.getElementById('musicBtn').textContent = '🎶';
+            }
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLetter();
+        });
+
+        // Fechar modal clicando fora da foto
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeLetter();
+        });
+    </script>
+</body>
+</html>
